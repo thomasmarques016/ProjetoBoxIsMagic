@@ -8,8 +8,6 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
 
-import javax.swing.text.Position;
-
 import objects.Acid;
 import objects.Baba;
 import objects.Bomb;
