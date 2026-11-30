@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
 
+import javax.swing.text.Position;
+
 import objects.Acid;
 import objects.Baba;
 import objects.Bomb;
@@ -124,6 +126,7 @@ public class Room {
         }
         catch(IllegalArgumentException | IndexOutOfBoundsException e){
             System.err.println("Erro na linha: " + linha);
+            System.exit(1);
         }
         }
         }
@@ -150,7 +153,7 @@ public class Room {
                 String x = comp[3];
                 if(!x.equals("l") && !x.equals("r") && !x.equals("u") && !x.equals("d")){
                     throw new IllegalArgumentException("A direcao do ghost e invalida");
-                }     
+                }    
                 return new Ghost(pos, comp[3]);
             case "rock":     return new Rock(pos);
             case "bomb":     return new Bomb(pos);

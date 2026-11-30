@@ -15,7 +15,7 @@ XXXgg   XXXXXXXX    X
 XXXXXXXXXXXXXXXXXXg X
 XXXXXXXXXXXXXXXXXXXXX
 
-baba,2,3,r
+baba,4,3,r
 box,6,5
 box,12,9
 flag,18,12
@@ -24,3 +24,5 @@ wordIs,3,10
 wordMove,4,8
 acid,3,4
 box,2,4
+rock,4,4
+ghost,4,5,r
