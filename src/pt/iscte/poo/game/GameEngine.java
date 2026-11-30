@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 import objects.Baba; 
@@ -16,6 +17,7 @@ import pt.iscte.poo.utils.Direction; //direcoes(up, down, left, right)
 public class GameEngine implements Observer { //motor do jogo, e observador da janela(ImageGUI)
 
     private static GameEngine INSTANCE = new GameEngine(); //cria motor do jogo
+    private List<File> roomFiles = new ArrayList<>();
     private static final String ROOMS_DIRECTORY = "rooms";
     private static final String HIGHSCORES_FILE = "highscores.txt"; 
     private int level;
@@ -29,17 +31,30 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
 
     private GameEngine() {
         this.level = 0;
+        getRooms(new File(ROOMS_DIRECTORY));
         tempoInicial = System.currentTimeMillis();
-        try{
-            currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room" + level + ".txt")); //vai ver o mapa  
-        }
-        catch(IllegalArgumentException e){
-            ImageGUI.getInstance().showMessage("ERRO", e.getMessage());
-            System.exit(1);
-        }
+        startLevel();
         updateGUI(); //desenhar mapa
         readFile();
     }
+
+
+
+    public void getRooms(File dir){
+        File[] rooms = dir.listFiles();
+        if(rooms != null){
+            for(int i = 0; i< rooms.length; i++){
+                if(rooms[i].isFile() && rooms[i].getName().endsWith(".txt")){
+                    roomFiles.add(rooms[i]);
+                }
+            }
+        }
+        roomFiles.sort((a,b) -> a.getName().compareTo(b.getName()));
+        if(roomFiles.isEmpty()){
+            System.err.println("Erro função getRooms");
+            throw new IllegalArgumentException("Erro ao carregar as salas");
+        }
+    } 
 
 
 
@@ -72,7 +87,7 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
                 }
 
                 else if(currentRoom.isWin()){
-                    if (level==2) {
+                    if (this.level == roomFiles.size() - 1){
                         int tempoFinal = getTotalSeconds();
                         String nome = ImageGUI.getInstance().showInputDialog("Dados do Jogador", "Nome: ");
                         if (nome == null || nome.isBlank()) {
@@ -134,7 +149,7 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
 
     public void startLevel(){
         try{
-            this.currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room" + level + ".txt"));
+            this.currentRoom = Room.readRoom(roomFiles.get(level));
         }
         catch(IllegalArgumentException e){
             ImageGUI.getInstance().showMessage("ERRO", e.getMessage());

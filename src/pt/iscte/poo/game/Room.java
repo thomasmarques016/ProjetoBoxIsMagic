@@ -136,7 +136,7 @@ public class Room {
         if(r.getPlayer() == null){
             throw new IllegalArgumentException("Nao foi possivel iniciar o jogo, ja que nao existe nenhum player");
         }
-        r.createHoles();
+        r.updateHoles();
         r.updateRules(); // podem ja estar regras formadas sem nenhum movimento
         return r;
     }
@@ -420,6 +420,7 @@ public class Room {
         for(Tickable b : areGoingToExplode){
             explodeBomb(((Bomb)b).getPosition());
         }
+        updateHoles();
     }
 
     private boolean hasBoxAt(Point2D pos){
@@ -438,7 +439,7 @@ public class Room {
         return false;
     }
 
-    public void createHoles(){
+    public void updateHoles(){
         for( GameObject o: objects)
             if(o instanceof Hole) holes.add((Hole) o);
     }
