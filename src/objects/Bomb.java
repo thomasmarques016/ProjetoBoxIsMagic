@@ -32,7 +32,7 @@ public class Bomb extends GameObject implements Tickable{
         return "bomb";
     }
 
-    //Retorna se a bomba estiver acesa
+    //Retorna se a bomba esta ativa ou nao
     public boolean isActive(){
         return this.isActive;
     }
@@ -62,7 +62,7 @@ public class Bomb extends GameObject implements Tickable{
     }
 
     /*
-    Retorna se a bomba se e suposto explodir a bomba.
+    Retorna se e suposto explodir a bomba.
     Se esta ativa e os ticks ja chegaram a zero,
     temos de informar a room que a bomba tem de explodir.
     */ 
