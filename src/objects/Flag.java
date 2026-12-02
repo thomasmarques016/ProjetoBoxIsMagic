@@ -9,19 +9,21 @@ public class Flag extends GameObject {
         super(position);
     }
     
-
+    // Retorna o nome da imagem da flag
     @Override
     public String getName() {
         return "flag";
     }
 
 
+    //Retorna a camada em que a flag vai ser desenhada
     @Override
     public int getLayer() {
         return 3;
     }
 
-    @Override 
+    //Retorna se e um objeto empurravel
+    @Override   //sobrepoe o metodo da classe mae
     public boolean isPushable(){ //pushable se for empurrada indiretamente(nao pelo baba)
         return true;
     }
