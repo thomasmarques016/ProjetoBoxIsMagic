@@ -4,7 +4,7 @@ import pt.iscte.poo.utils.Point2D;
 
 public class CrackedWall extends GameObject{
     
-    // inicializa a parede partida na posicao dada com o super pois extende a classe gameObject
+    // inicializa a parede partida na posicao dada com o super pois estende a classe gameObject
     public CrackedWall(Point2D position) {
         super(position);
     }

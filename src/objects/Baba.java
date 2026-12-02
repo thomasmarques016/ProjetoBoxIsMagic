@@ -9,13 +9,13 @@ public class Baba extends GameObject implements Trigger{
     // criamos o atributo, para guardar a direcao do baba
     private String direction;
 
-    // inicializamos o baba na posicao dada fazendo super(posicao) pois baba extende gameObject, para a direcao dada
+    // inicializamos o baba na posicao dada fazendo super(posicao) pois baba estende gameObject, para a direcao dada
     public Baba(Point2D position, String direction) {
         super(position);
         this.direction= direction;
     }
 
-    // retorna baba- a direcao do baba para dps o imageGui conseguir aceder a imagem que queremos que apareca
+    // retorna baba- a direcao do baba para depois o imageGui conseguir aceder a imagem que queremos que apareca
     @Override
     public String getName() {
         return "baba-" + direction;
@@ -32,7 +32,7 @@ public class Baba extends GameObject implements Trigger{
 		this.direction= d.getLetter();
 	}
 
-    // retorna apenas baba para dps usarmos na compracao de regras das words, caso necessario
+    // retorna apenas baba para depois usarmos na compracao de regras das words, caso necessario
     @Override 
     public String getNameWithoutTraco(){
         return "baba";
