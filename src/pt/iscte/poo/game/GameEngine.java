@@ -29,31 +29,34 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
     private ArrayList<String> melhoresScores= new ArrayList<>();
 
 
+    // Cria o motor do jogo
     private GameEngine() {
-        this.level = 1;
-        getRooms(new File(ROOMS_DIRECTORY));
-        tempoInicial = System.currentTimeMillis();
-        startLevel();
+        this.level = 0; // define o primeiro nivel
+        getAllRooms(new File(ROOMS_DIRECTORY)); // carrega a lista de rooms
+        tempoInicial = System.currentTimeMillis(); // inicializa o temporizador
+        startLevel(); // inicializa a sala com o nivel 0
         updateGUI(); //desenhar mapa
-        readFile();
+        readFileScores(); // le o ficheiro dos highscores e carrega lista melhoresScores
     }
 
 
-
-    public void getRooms(File dir){
-        File[] rooms = dir.listFiles();
-        if(rooms != null){
+    // lista todos os ficheiros da diretoria que contem as salas, colocando-as na arrayList roomFiles, que vai ser utilizada para carregar os niveis por ordem
+    public void getAllRooms(File dir){
+        File[] rooms = dir.listFiles(); // listamos os ficheiros da diretoria que recebemos como parametro num array de ficheiros chamado rooms
+        if(rooms != null){ // se o array de rooms for diferente de null vamos percorre-lo
             for(int i = 0; i< rooms.length; i++){
-                if(rooms[i].isFile() && rooms[i].getName().endsWith(".txt")){
-                    roomFiles.add(rooms[i]);
+                if(rooms[i].isFile() && rooms[i].getName().endsWith(".txt")){ // se o conteudo a posicao atual for um ficheiro e tiver a extensao .txt
+                    roomFiles.add(rooms[i]); // adicionamos a lista de salas
                 }
             }
         }
-        roomFiles.sort((a,b) -> a.getName().compareTo(b.getName()));
-        if(roomFiles.isEmpty()){
-            System.err.println("Erro funcao getRooms");
+        if(roomFiles.isEmpty()){ // se a lista roomFiles estiver vazia damos erro na consola e lancamos uma excecao
+            System.err.println("Erro no metodo getAllRooms, lista vazia"); 
             throw new IllegalArgumentException("Erro ao carregar as salas");
         }
+
+        roomFiles.sort((a,b) -> a.getName().compareTo(b.getName())); // depois de adicionarmos os ficheiros de todas as salas a lista, ordenamos usando sort com expressao lambda como comparator
+        
     } 
 
 
@@ -147,13 +150,15 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
         startLevel();
     }
 
+
+    // comeca a sala no nivel atual
     public void startLevel(){
-        try{
-            this.currentRoom = Room.readRoom(roomFiles.get(level));
+        try{ // fazemos um try-catch para ler o ficheiro do nivel em que estamos
+            this.currentRoom = Room.readRoom(roomFiles.get(level)); // a sala atual vai ser o que for lido pelo readRoom quando lhe atribuimos como parametro o ficheiro da lista de salas no indice do nivel atual
         }
-        catch(IllegalArgumentException e){
+        catch(IllegalArgumentException e){ // se a readRoom lancar alguma excecao apanhamos e tratamos
             ImageGUI.getInstance().showMessage("ERRO", e.getMessage());
-            System.exit(1);
+            System.exit(1); // sai
         }
     }
 
@@ -205,29 +210,30 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
     }
     }
 
-    public void readFile (){
-        File file = new File(HIGHSCORES_FILE);
-        String line = "";
-        try{
-            Scanner sc = new Scanner(file);
-            while (sc.hasNextLine()) {
-                line = sc.nextLine();
-                if(line.isBlank()){
+    // le o ficheiro definido em HIGHSCORES_FILE usando o scanner e carrega a lista melhoresScores 
+    public void readFileScores (){
+        File file = new File(HIGHSCORES_FILE); // da um caminho para um ficheiro com o nome definido para o atributo HIGHSCORES_FILE
+        String line = ""; // iniciamos a string como vazia
+        try{ 
+            Scanner sc = new Scanner(file); // criamos um scanner para ler o ficheiro
+            while (sc.hasNextLine()) { // enquanto tiver proxima linha
+                line = sc.nextLine(); // line e igual ao conteudo da proxima linha
+                if(line.isBlank()){ // se a linha for espacos ou vazias continua sem fazer nada
                     continue;
                 }
-                try{
-                    String [] partes = line.split(",");
+                try{ // fazemos este try-catch para apanhar possiveis excecoes geradas pela passagem de string para integer e se nao for nao forem dados os parametros necessarios
+                    String [] partes = line.split(","); // dividimos a linha pelas virgulas e metemos cada componente numa posicao do array
                     Integer.parseInt(partes[1]); // o tempo tem de ser um numero
                     Integer.parseInt(partes[2]); // move tem de ser um numero
-                    melhoresScores.add(line);
+                    melhoresScores.add(line); // adicionamos na arraylist melhoresScores a linha que le do ficheiro
                 }
                 catch (NumberFormatException | IndexOutOfBoundsException e){ // apanhar se tempo e move nao forem numeros e se nao forem exatamente 3 partes
-                    System.err.println("Linha de HighScores invalida foi ignorada" + line);
+                    System.err.println("Linha de HighScores invalida foi ignorada" + line); // se ficheiro tiver alguma linha invalida, damos erro no terminal mas continuamos
                 }
             }
-            sc.close();
+            sc.close(); // fechamos o scanner para libertar o ficheiro
         }
-        catch (FileNotFoundException e){
+        catch (FileNotFoundException e){ // apanhamos a excecao caso o ficheiro nao exista ou nao possa ser acedido
             System.err.println("Nao foi possivel ler os highscores");// primeira vez que se joga: ainda nao ha pontuacoes
         } 
     }

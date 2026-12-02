@@ -70,76 +70,77 @@ public class Room {
     }
 
     public static Room readRoom(File f) {
-        Room r = new Room();
-        r.setName(f.getName());
-        try (Scanner sc = new Scanner(f)) { // try-with-resources: o Scanner fecha-se sozinho no fim
-        int cols = 0;
-        int rows = 0;
-        if(sc.hasNextLine()){
-            String [] dim = sc.nextLine().split(",", 2);
-            cols = Integer.parseInt(dim[0].trim());
-            rows = Integer.parseInt(dim[1].trim());
-            r.x=cols;
-            r.y=rows;
+        Room r = new Room(); // cria uma sala vazia
+        r.setName(f.getName()); // definimos o nome da sala igual ao nome do ficheiro que recebemos sem a extensao
+        try (Scanner sc = new Scanner(f)) { // try-with-resources, o Scanner fecha-se sozinho no fim, usamos isto para caso seja lancada uma excecao o scanner seja fechado na mesma
+        int cols = 0; //inicializamos o x/colunas a 0
+        int rows = 0; // inicializados o y/linhas a 0
+
+        //ler dimensoes
+        if(sc.hasNextLine()){ // se o ficheiro nao for vazio
+            String [] dim = sc.nextLine().split(",", 2); // dividimos a linha por virgula, com no maximo duas partes e guardamos num array de string para as guardar as dimensoes do mapa
+            cols = Integer.parseInt(dim[0].trim()); // definimos o numero de colunas como o conteudo que esta na primeira posicao do array, passado para inteiro
+            rows = Integer.parseInt(dim[1].trim()); // definimos o numero de linhas como o conteudo que esta na segunda posicao do array, passado para inteiro
+            r.x=cols; // atribuimos o numero de colunas ao atributo x
+            r.y=rows; // atribuimos o numero de linhas ao atributo y
         }
         
-
-        for(int i = 0; i < rows; i++){ 
+        // ler os elementos do mapa ('X' - Wall, 'x' - CrackedWall, 'H' - Hole, 'g' - Grass, ' ' (espaco vazio)- Dirt )
+        for(int i = 0; i < rows; i++){  // percorre todas as linhas do mapa de acordo com as dimensoes lidas anteriormente
+        
                 String linha = sc.nextLine(); // vai ate a ultima linha indicada na primeira linha do ficheiro
-                if(linha.isEmpty()){ //se chegar a linha vazia antes de acabar as linhas da dimensao do mapa
+                if(linha.isEmpty()){ //se chegar a linha vazia antes de acabar as linhas da dimensao do mapa (o empty nao apanha os espacos)
                     throw new IllegalArgumentException("Mapa incompleto: faltam linhas");
                 }
                
-                for (int j = 0; j< cols; j++){ 
+                for (int j = 0; j< cols; j++){  // percorre todas as colunas do mapa de acordo com as dimensoes lidas anteriormente
                     Point2D posicao = new Point2D(j, i); // no enunciado ta que x e a coluna e o y e a linha
                     r.addObject(new Dirt(posicao)); // vamos por chao em tudo
-                    char c = (j < linha.length()) ? linha.charAt(j) : ' ';
-                    if(c=='X') r.addObject(new Wall(posicao));
+                    char c = (j < linha.length()) ? linha.charAt(j) : ' '; // se o j for menor que tamanho da linha dizemos que c e o conteudo da linha na posicao j se nao c e vazio
+                    if(c=='X') r.addObject(new Wall(posicao));  
                     else if(c=='x') r.addObject(new CrackedWall(posicao));
                     else if(c=='H') r.addObject(new Hole(posicao));
                     else if(c=='g')r.addObject(new Grass(posicao));
-                    else continue;
+                    else continue; // se nao for nada disse ignora
 
                 }
             }
+        
+        // criar os objetos
+        while(sc.hasNextLine()){ // enquanto houver proxima linha
+        String linha = sc.nextLine().trim(); // linha e igual a proxima linha
+        if(linha.isEmpty()) continue; // se for vazia continua (ignora)
+        String [] comp = linha.split(","); // se nao, dividimos a linha por virgulas e adicionamos cada componente no array de string comp
 
-        while(sc.hasNextLine()){
-        String linha = sc.nextLine().trim(); // a partir dos objetos
-        if(linha.isEmpty()) continue;
-        String [] comp = linha.split(",");
-        try{
+        try{ // vamos fazer um try-catch para verificar se a posicao do objeto esta dentro das dimensoes do mapa, se a passagem de string para inteiro e valida, e se a posicao do array a que estamos a aceder existe
+            Point2D posicao = new Point2D(Integer.parseInt(comp[1]), Integer.parseInt(comp[2])); //criamos a posicao em que o objeto vai estar o objeto
 
-            Point2D posicao = new Point2D(Integer.parseInt(comp[1]), Integer.parseInt(comp[2]));
-
-
-            if(r.isOutOfBounds(posicao)){ //temos que dar catch no contrutor do GameEngine
-                throw new IllegalArgumentException("A posicao do objeto nao pode ser fora das dimensoes do mapa");
+            //temos que dar catch no contrutor do GameEngine
+            if(r.isOutOfBounds(posicao)){ //Vamos verificar se a nova posicao esta nas dimensoes do mapa 
+                throw new IllegalArgumentException("A posicao do objeto nao pode ser fora das dimensoes do mapa"); //se nao estiver lancamos excecao
             }
 
-
-            GameObject obj = createObject(comp[0], posicao, comp);
-            r.addObject(obj);
-            if(obj instanceof Baba){
-                r.player = (Baba) obj;
-
+            GameObject obj = createObject(comp[0], posicao, comp); //vamos chamar a funcao createObject para o objeto, passando o nome, a posicao e o array comp para usar-mos nos objetos que contem direcao
+            r.addObject(obj); //adcionamos o objeto a lista de objetos, chamando a funcao addObject
+            if(obj instanceof Baba){ //se o objeto for o baba
+                r.player = (Baba) obj; //igualamos o atributo player ao baba
             }
 
         }
-        catch(IllegalArgumentException | IndexOutOfBoundsException e){
-            System.err.println("Erro na linha: " + linha);
-            System.exit(1);
+        catch(IllegalArgumentException | IndexOutOfBoundsException e){ //apanhamos as excecoes que possam ter sido lancadas na criacao do objeto
+            throw new IllegalArgumentException("Erro na criacao de algum objeto"); //mandamos uma mensagem para a consola para saber onde ocorreu o erro
         }
         }
         }
-        catch(FileNotFoundException e){
+        catch(FileNotFoundException e){ //caso o ficheiro nao exista ou nao possa ser acedido
             throw new IllegalArgumentException("Nao foi possivel carregar o nivel");
         }
-        if(r.getPlayer() == null){
+        if(r.getPlayer() == null){ //se nao existir nenhum player nao faz sentido iniciar o jogo, logo lancamos uma excecao
             throw new IllegalArgumentException("Nao foi possivel iniciar o jogo, ja que nao existe nenhum player");
         }
-        r.createHoles();
-        r.updateRules(); // podem ja estar regras formadas sem nenhum movimento
-        return r;
+        r.createHoles(); // cria a lista com os buracos existentes no mapa
+        r.updateRules(); // carrega as regras, podem ja estar regras formadas sem nenhum movimento
+        return r; // retorna a sala
     }
 
     private static GameObject createObject(String name, Point2D pos, String[] comp){
