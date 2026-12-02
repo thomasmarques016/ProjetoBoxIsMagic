@@ -19,7 +19,7 @@ public class Bomb extends GameObject implements Tickable{
     
     /*
     Retorna o nome da imagem da bomba, que varia conforme o seu estado,
-    isto é, conforme o tempo que falta para explodir se estiver ativa.
+    isto é, conforme o tempo que falta para explodir, se estiver ativa.
     Se não estiver ativa devolve a bomba normal
     */
     @Override 
