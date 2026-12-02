@@ -9,7 +9,7 @@ public class Destrocos extends EfeitoTemporario{
         super(position, 2);
     }
 
-    
+    // retorna o nome da imagem do objeto
     @Override
     public String getName() {
         return "destrocos";
