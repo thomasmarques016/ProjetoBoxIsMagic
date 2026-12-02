@@ -15,7 +15,7 @@ public class Baba extends GameObject implements Trigger{
         this.direction= direction;
     }
 
-    // retorna baba- a direcao do baba para dps o imagetile conseguir aceder a imagem que queremos que apareca
+    // retorna baba- a direcao do baba para dps o imageGui conseguir aceder a imagem que queremos que apareca
     @Override
     public String getName() {
         return "baba-" + direction;
