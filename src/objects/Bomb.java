@@ -18,7 +18,20 @@ public class Bomb extends GameObject implements Tickable{
 
     @Override 
     public String getName(){
+        if(isActive()){
+            if(getTicksLeft() > 4) return  "bomb-acesa";
+            if(getTicksLeft() <=4 && getTicksLeft() > 1) return  "bomb-quase";
+            else return "explosao";
+        }
         return "bomb";
+    }
+
+    public boolean isActive(){
+        return this.isActive;
+    }
+
+    public int getTicksLeft(){
+        return this.ticksLeft;
     }
 
     @Override 

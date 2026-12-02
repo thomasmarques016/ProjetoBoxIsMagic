@@ -30,7 +30,7 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
 
 
     private GameEngine() {
-        this.level = 0;
+        this.level = 1;
         getRooms(new File(ROOMS_DIRECTORY));
         tempoInicial = System.currentTimeMillis();
         startLevel();

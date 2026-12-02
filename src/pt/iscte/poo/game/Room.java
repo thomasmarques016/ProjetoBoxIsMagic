@@ -13,6 +13,7 @@ import objects.Baba;
 import objects.Bomb;
 import objects.Box;
 import objects.CrackedWall;
+import objects.Destrocos;
 import objects.Dirt;
 import objects.EfeitoTemporario;
 import objects.Flag;
@@ -396,6 +397,9 @@ public class Room {
         }
         if(posAExplodir.contains(getPlayer().getPosition())){
             this.playerIsAlive = false;
+        }
+        for(Point2D p: posAExplodir){
+            if(!isOutOfBounds(p)) objASubstituir.add(new Destrocos(p));
         }
         this.objects.removeAll(objARemover);
         this.holes.removeAll(objARemover);
