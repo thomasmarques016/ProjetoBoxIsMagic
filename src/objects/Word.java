@@ -32,7 +32,7 @@ public abstract class Word extends GameObject{
         return 3;
     }
 
-    // todas a palavras sai empurraveis
+    // todas as palavras sao empurraveis
     @Override
     public boolean isPushable(){
         return true;

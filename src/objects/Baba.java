@@ -32,7 +32,7 @@ public class Baba extends GameObject implements Trigger{
 		this.direction= d.getLetter();
 	}
 
-    // retorna apenas baba para depois usarmos na compracao de regras das words, caso necessario
+    // retorna apenas baba para depois usarmos na comparacao de regras das words, caso necessario
     @Override 
     public String getNameWithoutTraco(){
         return "baba";

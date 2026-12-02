@@ -7,7 +7,7 @@ public class Box extends GameObject {
     // definimos o atributo boolean para sabermos se a caixa esta presa no buraco
     private boolean isStuck = false;
 
-    // contrutor com super pois estende gameObject, inicializa box na posicao dada
+    // construtor com super pois estende gameObject, inicializa box na posicao dada
     public Box(Point2D position) {
         super(position);
     }

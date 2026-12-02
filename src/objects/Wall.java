@@ -23,7 +23,7 @@ public class Wall extends GameObject {
 
     /*
     Retorna se um objeto e solido, ou seja, nao e transponivel
-    Este metodo soberpoe o metodo da classe GameObject(classe mae) uma vez nao e transponivel nem empurravel
+    Este metodo sobrepoe o metodo da classe GameObject(classe mae), uma vez que nao e transponivel nem empurravel
     */
     @Override 
     public boolean isSolid(){

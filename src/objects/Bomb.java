@@ -7,7 +7,7 @@ public class Bomb extends GameObject implements Tickable{
 
     private static final int FUSE_TICKS = 10; //tempo que a bomba demora a explodir
     private int ticksLeft; //quantos ticks faltam para explodir
-    private boolean isActive; //retorna se a bomba estiver ativa
+    private boolean isActive; //guarda o estado da bomba
 
     //Usa o construtor da classe mae(GameObject) atraves do super
     public Bomb(Point2D position){
