@@ -13,9 +13,5 @@ public class PedraADerreter extends EfeitoTemporario{
         return "pedra-derreter";
     }
 
-    @Override
-    public int getLayer() {
-        return 3;
-    }
     
 }
