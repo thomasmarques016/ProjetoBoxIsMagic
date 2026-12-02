@@ -6,16 +6,20 @@ import pt.iscte.poo.utils.Point2D;
 public abstract class EfeitoTemporario extends GameObject implements Tickable  { 
     private int ticksLeft;
 
-    // construtor que inicializa a posicao do objeto "efeito"
+    // construtor que inicializa a posicao do objeto "efeito" e o ticksLeft com a duracao que lhe e dado atravez dos parametros
     public EfeitoTemporario(Point2D position, int duracao) { 
         super(position);
         this.ticksLeft = duracao;
     }
 
+
+    // numero de ticks que ainda faltam para deixar de o objeto "efeito" deixar de existir
     public int getTicksLeft(){
         return this.ticksLeft;
     }
-    
+
+    // fazemos override para ter a certeza que o nome do metodo esta bem escrito
+    // metodo que decrementa o numero de ticks
     @Override
     public void tick(){
         if(getTicksLeft()>0){
@@ -23,10 +27,12 @@ public abstract class EfeitoTemporario extends GameObject implements Tickable  {
         }
     }
 
+    // metodo que verifica se 
     public boolean acabou(){
         return getTicksLeft()==0;
     }
 
+    // retorna a camada onde mostrar o objeto
     @Override 
     public int getLayer(){
         return 30;
