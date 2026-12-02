@@ -20,12 +20,12 @@ public abstract class GameObject implements ImageTile{
         return this.position;
     }
 
-    // define a posicao do consoante o que foi dado no parametro
+    // define a posicao do objeto consoante o que foi dado no parametro
     public void setPosition(Point2D p){
         this.position = p;
     }
 
-    // metodo abstrato que vem da classe ImageTile por heranca, e abstrata pois so pode ser definida no proprio objeto
+    // metodo abstrato que vem da classe ImageTile, e abstrata pois cada subclasse define a propria imagem
     @Override 
     public abstract String getName();
 
@@ -33,7 +33,7 @@ public abstract class GameObject implements ImageTile{
     @Override 
     public abstract int getLayer();
 
-    // por defeito assumimos que nunhum objeto e solido, sao todos transponiveis ( a wall reescreve para true) e qnd sao empurraveis passam a ser intransponiveis
+    // por defeito assumimos que nunhum objeto e solido, sao todos transponiveis ( a wall reescreve para true) 
     public boolean isSolid(){
         return false;
     }
@@ -43,7 +43,7 @@ public abstract class GameObject implements ImageTile{
         return false;
     }
 
-    // por defeito retorna o getName normal, mas reescrevemos no metodos onde getName retorna algo mais
+    // por defeito retorna o getName normal, mas reescrevemos na classes onde getName retorna algo mais
     public String getNameWithoutTraco(){
         return getName();
     }
