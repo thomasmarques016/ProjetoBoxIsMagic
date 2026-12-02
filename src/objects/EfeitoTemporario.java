@@ -13,7 +13,7 @@ public abstract class EfeitoTemporario extends GameObject implements Tickable  {
     }
 
 
-    // numero de ticks que ainda faltam para deixar de o objeto "efeito" deixar de existir
+    // numero de ticks que ainda faltam para o objeto "efeito" deixar de existir
     public int getTicksLeft(){
         return this.ticksLeft;
     }
@@ -27,7 +27,7 @@ public abstract class EfeitoTemporario extends GameObject implements Tickable  {
         }
     }
 
-    // metodo que verifica se 
+    // metodo que verifica se o tempo do efeito ja acabeo o deve desaparecer
     public boolean acabou(){
         return getTicksLeft()==0;
     }

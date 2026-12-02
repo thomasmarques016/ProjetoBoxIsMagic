@@ -21,7 +21,7 @@ public class Rock extends GameObject {
         return 3;
     }
 
-    // reescrevemos o metodo isPushable() para dizer que a pedra e empurravel e intrasponivel
+    // reescrevemos o metodo isPushable() para dizer que a pedra e empurravel
     @Override 
     public boolean isPushable(){
         return true;
