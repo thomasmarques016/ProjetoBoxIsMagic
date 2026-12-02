@@ -14,6 +14,7 @@ import objects.Bomb;
 import objects.Box;
 import objects.CrackedWall;
 import objects.Dirt;
+import objects.EfeitoTemporario;
 import objects.Flag;
 import objects.GameObject;
 import objects.Ghost;
@@ -404,11 +405,15 @@ public class Room {
     }
 
     public void tick(){
-        List<Tickable> areGoingToExplode = new ArrayList<>();
+        List<Bomb> areGoingToExplode = new ArrayList<>();
+        List<EfeitoTemporario> efeitosAcabados = new ArrayList<>();
 
         for(GameObject o : objects){
             if(o instanceof Tickable){
                 ((Tickable)o).tick();
+            }
+            if(o instanceof EfeitoTemporario && ((EfeitoTemporario)o).acabou()){
+                efeitosAcabados.add((EfeitoTemporario)o);
             }
 
             if(o instanceof Bomb && ((Bomb)o).isGoingToExplode()){
@@ -418,6 +423,7 @@ public class Room {
         for(Tickable b : areGoingToExplode){
             explodeBomb(((Bomb)b).getPosition());
         }
+        objects.removeAll(efeitosAcabados);
     }
 
     private boolean hasBoxAt(Point2D pos){
