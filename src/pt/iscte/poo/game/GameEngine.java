@@ -51,7 +51,7 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
         }
         roomFiles.sort((a,b) -> a.getName().compareTo(b.getName()));
         if(roomFiles.isEmpty()){
-            System.err.println("Erro função getRooms");
+            System.err.println("Erro funcao getRooms");
             throw new IllegalArgumentException("Erro ao carregar as salas");
         }
     } 

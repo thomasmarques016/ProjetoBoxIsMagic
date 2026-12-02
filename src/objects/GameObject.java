@@ -29,7 +29,7 @@ public abstract class GameObject implements ImageTile{
     @Override 
     public abstract String getName();
 
-    // metodo abstrato que vem da interface ImageTile por heranca, e abstrata pois so pode ser definida no proprio objeto
+    // metodo abstrato que vem da interface ImageTile, e abstrato pois cada subclasse define a propria camada
     @Override 
     public abstract int getLayer();
 
