@@ -19,8 +19,8 @@ public class Bomb extends GameObject implements Tickable{
     
     /*
     Retorna o nome da imagem da bomba, que varia conforme o seu estado,
-    isto é, conforme o tempo que falta para explodir, se estiver ativa.
-    Se não estiver ativa devolve a bomba normal
+    isto e, conforme o tempo que falta para explodir, se estiver ativa.
+    Se nao estiver ativa devolve a bomba normal
     */
     @Override 
     public String getName(){
@@ -37,7 +37,7 @@ public class Bomb extends GameObject implements Tickable{
         return this.isActive;
     }
 
-    //Retorna quantos ticks restantes até à bomba explodir
+    //Retorna quantos ticks restantes ate a bomba explodir
     public int getTicksLeft(){
         return this.ticksLeft;
     }
