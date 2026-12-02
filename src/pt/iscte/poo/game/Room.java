@@ -20,6 +20,7 @@ import objects.GameObject;
 import objects.Ghost;
 import objects.Grass;
 import objects.Hole;
+import objects.PedraADerreter;
 import objects.Rock;
 import objects.Tickable;
 import objects.Trigger;
@@ -265,10 +266,12 @@ public class Room {
 
             if(gameObject instanceof Acid && o instanceof Rock){
                 objects.remove(o);
+                objects.add(new PedraADerreter(o.getPosition()));
                 continue;
             }
             if(gameObject instanceof Rock && o instanceof Acid){
                 objects.remove(gameObject);
+                objects.add(new PedraADerreter(o.getPosition()));
                 return true;
             }
            
