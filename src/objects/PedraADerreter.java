@@ -2,10 +2,10 @@ package objects;
 
 import pt.iscte.poo.utils.Point2D;
 
-public class PedraADerreter extends GameObject{
+public class PedraADerreter extends EfeitoTemporario{
 
     public PedraADerreter(Point2D position) {
-        super(position);
+        super(position, 4);
     }
 
     @Override
