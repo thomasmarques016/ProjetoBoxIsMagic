@@ -159,7 +159,7 @@ public class Room {
                 }     
                 return new Baba(pos, comp[3]); // se nao for lancada a excecao criamos o baba
 
-                
+
             case "ghost":  // se for o ghost, vemos a quarta posicao da comp e verificamos se corresponde as letras das direcoes
                 String x = comp[3];
                 if(!x.equals("l") && !x.equals("r") && !x.equals("u") && !x.equals("d")){
