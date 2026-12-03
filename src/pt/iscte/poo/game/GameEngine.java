@@ -72,39 +72,42 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
             int k = ImageGUI.getInstance().keyPressed();   //que tecla carregaram na janela atual??
 
         if (k == KeyEvent.VK_R) {          // tecla R recomeca o nivel
-            startLevel();
-            updateGUI();
-            ImageGUI.getInstance().showMessage("Nivel reiniciado", "Nivel: " + level);
+            startLevel(); // reinicia o nivel
+            updateGUI(); // atualiza as imagens
+            ImageGUI.getInstance().showMessage("Nivel reiniciado", "Nivel: " + level); 
         }
 
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) { //A tecla pressionada foi uma seta?
                 Direction d = Direction.directionFor(k); //Se sim, guardamos a direcao
-                //getPlayer().move(d); //mover baba
-                if(currentRoom.move(d)){
-                    moves++ ;
+                if(currentRoom.move(d)){ // conseguirmos mover o player
+                    moves++ ; //incrementamos os movimentos
                 }
                 
-                if(currentRoom.conflito()){
-                    startLevel();
+                if(currentRoom.conflito()){ // se houver algum conflito (duas regras nao compativeis)
+                    startLevel(); // reiniciamos o nivel
                     ImageGUI.getInstance().showMessage("Conflito de regras", "Tenta Novamente \n Nivel: " + this.level);
                 }
 
-                else if(currentRoom.isWin()){
-                    if (this.level == roomFiles.size() - 1){
-                        int tempoFinal = getTotalSeconds();
-                        String nome = ImageGUI.getInstance().showInputDialog("Dados do Jogador", "Nome: ");
-                        if (nome == null || nome.isBlank()) {
-                            nome = "Anonimo";   // se carregar em Cancelar ou nao escrever nada
+                else if(currentRoom.isWin()){ // se ganhou 
+
+                    // se for o ultimo nivel
+                    if (this.level == roomFiles.size() - 1){ 
+                        int tempoFinal = getTotalSeconds();  // obtemos o tempo total de jogo
+                        String nome = ImageGUI.getInstance().showInputDialog("Dados do Jogador", "Nome: "); // pedimos o nome ao utilizador, para colocar nos scores
+                        if (nome == null || nome.isBlank()) { // se o nome for nulo (cancelar), se for espacos ou vazio 
+                            nome = "Anonimo";  // metemos como anonimo
                         }
-                        nome = nome.replace(",", "");
-                        addmelhoresScores(nome, tempoFinal, moves);
+                        nome = nome.replace(",", ""); // se houver virgulas no nome, retiramos
+                        addmelhoresScores(nome, tempoFinal, moves); // adicionamos na 
                         writeFile();
                         ImageGUI.getInstance().showMessage("Fim do jogo", "Parabens! Terminaste todos os niveis \n moves:" + moves +"\n Time:" + timeToString(tempoFinal));
                         ImageGUI.getInstance().showMessage("Melhores tempos", readScores());
                         System.exit(0);
                     }
+
+                    // se nao for o ultimo nivel
                     else{
-                        levelUp();  
+                        levelUp(); // passamos para o proximo 
                     }
                 }
                 updateGUI(); //atualizar a posicao nova do baba, nao aparece na janela, ou seja e guardado em memoria
@@ -162,10 +165,12 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
         }
     }
 
-    public int getTotalSeconds() {
+    // retorna o tempo total de jogo
+    public int getTotalSeconds() { 
     return (int) ((System.currentTimeMillis() - tempoInicial) / 1000);
     }
 
+    // retorna o tempo no formato min:sec
     public String timeToString(int totalSeconds) {
     int min = totalSeconds / 60;
     int seg = totalSeconds % 60;
