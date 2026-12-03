@@ -209,11 +209,13 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
     public void addmelhoresScores(String nome, int tempo, int moves){
         boolean adicionou = false; //variavel para verificar se os dados do jogo foram registados
         int score = tempo * moves; //variavel que guarda o score
+
         for(int i = 0; i < melhoresScores.size(); i++){ //vamos percorrer a lista de melhores scores
             String [] partes = melhoresScores.get(i).split(","); //dividimos a linha pelas virgulas 
             int t = Integer.parseInt(partes[1]); //passamos o tempo para um integer
             int mov = Integer.parseInt(partes[2]); //passamos o tempo para um integer
             int scoreF = t * mov; //calculamos o score da linha atual
+            
         if (score <= scoreF){ //se o score que linha que vamos adicionar for menor do que o score da linha atual
             //adcionamos a linha do score, que se pretende introduzir, na posicao do score da linha atual 
             melhoresScores.add(i, nome + "," + tempo + "," + moves); 
