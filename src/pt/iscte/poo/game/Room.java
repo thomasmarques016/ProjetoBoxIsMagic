@@ -315,7 +315,7 @@ public class Room {
 
             if(gameObject instanceof Trigger){ //ve se foi um trigger que empurrou o objeto
 
-                    if(o instanceof Flag){ // se o objeto que vai ser empurrado for uma Flag, ignora
+                    if(o instanceof Flag){ // se o objeto que vai ser empurrado for uma Flag, salta para o proximo objeto para o baba conseguir chegar ao Flag
                         continue;
                     }
                     
