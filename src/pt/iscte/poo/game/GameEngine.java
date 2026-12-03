@@ -65,6 +65,19 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
 		return INSTANCE;
 	}
 
+    /*
+    A cada tick e a cada tecla que seja pressionada pelo jogador e chamado o metodo notifyObservers() 
+    que chama este metodo e
+
+    verifica se foi pressionada alguma tecla, se sim verifica qual foi e
+    executa o comportamento definido para essa tecla, se existir.
+    Verifica se existe algum conflito entre as regras da sala e reincia o nivel.
+    Verifica se o jogador venceu:
+        -Se for o ultimo nivel, pede o nome ao utilizador e e chama a funcao addMelhoresScores;
+        -Se nao for o ultimo nivel, processa a passagem de nivel.
+    Verifica se existe algum tick que ainda nao foi processado e se sim processa-o
+    Atualiza a janela, redesenhando-a, chamando a funcao updade do ImageGUI.
+    */
     @Override
     public void update(Observed source) { //E chamado sempre que acontece algo, como uma tecla ou um tick, recebe a janela atual
 
@@ -120,21 +133,28 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
         ImageGUI.getInstance().update(); //Diz a janela para redesenhar, este sim redesenha na parte grafica
     }
 
+    //Escreve a mensagem que fica no cabecalho da janela
     private void updateStatus() {
     ImageGUI.getInstance().setStatusMessage("Nivel " + level + " | moves: " + moves + " | Time: " + timeToString(getTotalSeconds()) + "| R: reiniciar");
     }
 
+    /*
+    Processa os ticks incrementando o ultimo tick processado e chamando a funcao tick da room, para processar objetos Tickable.
+    Verifica se o jogo pode continuar, se nao reinicia
+    */
     private void processTick() {
-        lastTickProcessed++;
+        lastTickProcessed++; //incrementa o ultimo tick processado
         currentRoom.tick();
-        if(!currentRoom.isBabaAlive() || currentRoom.conflito()){
-            startLevel();
+        //Se o baba morrer ou se existir algum conflito de regras
+        if(!currentRoom.isBabaAlive() || currentRoom.conflito()){  
+            startLevel(); //reiciamos o nivel
             ImageGUI.getInstance().showMessage("Morreste", "Tenta Novamente \n Nivel: " + this.level);
         }
-        updateStatus();
-        updateGUI();
+        updateStatus(); //rescreve a mensagem do cabecalho
+        updateGUI(); //redesenha a janela
     }
 
+    //redesenha a janela
     public void updateGUI() {
         if (currentRoom != null) { //se o mapa nao for null
             ImageGUI.getInstance().clearImages(); //limpa todas as imagens do mapa
@@ -143,14 +163,16 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
     }
 
 
+    //retorna o objeto player da room atual
     public Baba getPlayer() {
         return currentRoom.getPlayer(); 
     }
 
+    //Processa o nivel seguinte
     public void levelUp(){
-        ImageGUI.getInstance().showMessage("Nivel concluido", "Passaste o nivel " + level + "!" + "\nmoves: " + moves + "\nTime: " + timeToString(getTotalSeconds()));
-        level++;
-        startLevel();
+        ImageGUI.getInstance().showMessage("Nivel concluido", "Passaste o nivel " + level + "!" + "\nmoves: " + moves + "\nTime: " + timeToString(getTotalSeconds())); //mostra uma mensagem ao user 
+        level++; //incrementa o level
+        startLevel(); //comeca o novo nivel
     }
 
 
@@ -180,37 +202,46 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
     return min + ":" + seg;
 }
 
+    /*
+    Adiciona, por ordem(sendo o menor score primeiro), a linha do score, que pretendemos introduzir.
+    Se a lista tiver mais do que 10 linhas guardadas vamos retirar a ultima 
+     */
     public void addmelhoresScores(String nome, int tempo, int moves){
-        boolean adicionou = false;
-        int score = tempo * moves;
-        for(int i = 0; i < melhoresScores.size(); i++){
-            String [] partes = melhoresScores.get(i).split(",");
-            int t = Integer.parseInt(partes[1]);
-            int mov = Integer.parseInt(partes[2]);
-            int scoreF = t * mov;
-        if (score <= scoreF){
-            melhoresScores.add(i, nome + "," + tempo + "," + moves);
-            adicionou = true;
-            break;
+        boolean adicionou = false; //variavel para verificar se os dados do jogo foram registados
+        int score = tempo * moves; //variavel que guarda o score
+        for(int i = 0; i < melhoresScores.size(); i++){ //vamos percorrer a lista de melhores scores
+            String [] partes = melhoresScores.get(i).split(","); //dividimos a linha pelas virgulas 
+            int t = Integer.parseInt(partes[1]); //passamos o tempo para um integer
+            int mov = Integer.parseInt(partes[2]); //passamos o tempo para um integer
+            int scoreF = t * mov; //calculamos o score da linha atual
+        if (score <= scoreF){ //se o score que linha que vamos adicionar for menor do que o score da linha atual
+            //adcionamos a linha do score, que se pretende introduzir, na posicao do score da linha atual 
+            melhoresScores.add(i, nome + "," + tempo + "," + moves); 
+            adicionou = true; //registou
+            break; //se ja adicionou nao podemos continuar, damos break;
         }
         }
+        //se nao adicionou(nao era menor) adicionamos a linha do score a ultima posicao da lista
         if(!adicionou){
             melhoresScores.add(nome + "," + tempo + "," + moves);
         }
+        //Enquanto a lista for maior do que 10 retiramos a ultima linha(nao entra nos 10 melhores)
         while (melhoresScores.size()>10) {
             melhoresScores.remove(melhoresScores.size()-1);
         }  
     }
 
+    //Escreve ou reescreve no ficheiro a lista atualizada melhoresScores
     private void writeFile(){
-        try{
-            PrintWriter pw = new PrintWriter(new File(HIGHSCORES_FILE));
-            for ( String m : melhoresScores){
-                pw.println(m);
+        try{ //fazemos um try-catch para caso o ficheiro definido em HIGHSCORES_FILE nao possa ser criado ou nao possa ser escrito
+            PrintWriter pw = new PrintWriter(new File(HIGHSCORES_FILE)); //cria ou apaga tudo o que estava escrito
+            //percorre a lista melhoresScores
+            for (String m : melhoresScores){ 
+                pw.println(m); //escreve ou rescreve a linha no ficheiro
             }
-            pw.close();
+            pw.close(); //fecha o ficheiro 
         }
-        catch (FileNotFoundException e) {
+        catch (FileNotFoundException e) { //caso o ficheiro definido em HIGHSCORES_FILE nao possa ser criado ou nao possa ser escrito
         System.err.println("Nao foi possivel guardar os highscores");
     }
     }
@@ -243,6 +274,7 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
         } 
     }
 
+    //Vai ler a lista as melhores pontuacoes para apresentar ao jogador no fim do jogo
     private String readScores(){
         String retorno = "POSICAO | NOME | TEMPO | MOVES \n";
         for(int i = 0; i < melhoresScores.size(); i++){
