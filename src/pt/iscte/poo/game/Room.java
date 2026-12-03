@@ -71,7 +71,7 @@ public class Room {
 
     public static Room readRoom(File f) {
         Room r = new Room(); // cria uma sala vazia
-        r.setName(f.getName()); // definimos o nome da sala igual ao nome do ficheiro que recebemos sem a extensao
+        r.setName(f.getName()); // definimos o nome da sala igual ao nome do ficheiro que recebemos
         try (Scanner sc = new Scanner(f)) { // try-with-resources, o Scanner fecha-se sozinho no fim, usamos isto para caso seja lancada uma excecao o scanner seja fechado na mesma
         int cols = 0; //inicializamos o x/colunas a 0
         int rows = 0; // inicializados o y/linhas a 0
@@ -115,7 +115,7 @@ public class Room {
         try{ // vamos fazer um try-catch para verificar se a posicao do objeto esta dentro das dimensoes do mapa, se a passagem de string para inteiro e valida, e se a posicao do array a que estamos a aceder existe
             Point2D posicao = new Point2D(Integer.parseInt(comp[1]), Integer.parseInt(comp[2])); //criamos a posicao em que o objeto vai estar o objeto
 
-            //temos que dar catch no contrutor do GameEngine
+            //temos que dar catch no construtor do GameEngine
             if(r.isOutOfBounds(posicao)){ //Vamos verificar se a nova posicao esta nas dimensoes do mapa 
                 throw new IllegalArgumentException("A posicao do objeto nao pode ser fora das dimensoes do mapa"); //se nao estiver lancamos excecao
             }
@@ -128,7 +128,7 @@ public class Room {
 
         }
         catch(IllegalArgumentException | IndexOutOfBoundsException e){ //apanhamos as excecoes que possam ter sido lancadas na criacao do objeto
-            throw new IllegalArgumentException("Erro na criacao de algum objeto"); //mandamos uma mensagem para a consola para saber onde ocorreu o erro
+            throw new IllegalArgumentException("Erro na criacao de algum objeto"); //lancamos uma excecao, que vai ser tratada pelo GameEngine
         }
         }
         }
