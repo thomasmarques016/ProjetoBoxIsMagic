@@ -151,6 +151,7 @@ public class Room {
 
     private static GameObject createObject(String name, Point2D pos, String[] comp){
         switch (name) { //usamos um switch para alternar a criacao de um objeto consoante o seu nome
+
             case "baba": // se for o baba, vemos a quarta posicao da comp e verificamos se corresponde as letras das direcoes
                 String c = comp[3];
                 if(!c.equals("l") && !c.equals("r") && !c.equals("u") && !c.equals("d")){
@@ -158,6 +159,7 @@ public class Room {
                 }     
                 return new Baba(pos, comp[3]); // se nao for lancada a excecao criamos o baba
 
+                
             case "ghost":  // se for o ghost, vemos a quarta posicao da comp e verificamos se corresponde as letras das direcoes
                 String x = comp[3];
                 if(!x.equals("l") && !x.equals("r") && !x.equals("u") && !x.equals("d")){
