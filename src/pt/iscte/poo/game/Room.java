@@ -466,7 +466,7 @@ public class Room {
         return false;
     }
 
-        // faz tick nos objetos tickables, 
+        // faz tick nos objetos tickables
     public void tick(){
         List<Bomb> areGoingToExplode = new ArrayList<>(); // lista de bombas prontas para explodir
         List<EfeitoTemporario> efeitosAcabados = new ArrayList<>();  // lista de efeitos acabados
@@ -476,7 +476,7 @@ public class Room {
 
             // fazemos tick() em todos os objetos tickables
             if(o instanceof Tickable){ 
-                ((Tickable)o).tick();
+                ((Tickable)o).tickTickable();
             }
             // se o objeto for um efeito temporario e se acabou, adicionamos a lista de efeitos acabados
             if(o instanceof EfeitoTemporario && ((EfeitoTemporario)o).acabou()){ 

@@ -56,7 +56,7 @@ public class Bomb extends GameObject implements Tickable{
 
     //Quando a bomba esta ativa e os ticks restantes sao maiores do que zero decrementa os ticks que faltam
     @Override 
-    public void tick(){
+    public void tickTickable(){
         if(this.isActive && this.ticksLeft > 0)
         this.ticksLeft--;
     }

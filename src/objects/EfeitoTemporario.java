@@ -21,7 +21,7 @@ public abstract class EfeitoTemporario extends GameObject implements Tickable  {
     // fazemos override para ter a certeza que o nome do metodo esta bem escrito
     // metodo que decrementa o numero de ticks
     @Override
-    public void tick(){
+    public void tickTickable(){
         if(getTicksLeft()>0){
             ticksLeft--;
         }
