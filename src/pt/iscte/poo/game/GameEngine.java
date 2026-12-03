@@ -92,7 +92,7 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
 
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) { //A tecla pressionada foi uma seta?
                 Direction d = Direction.directionFor(k); //Se sim, guardamos a direcao
-                if(currentRoom.move(d)){ // conseguirmos mover o player
+                if(currentRoom.move(d)){ // se conseguirmos mover o player
                     moves++ ; //incrementamos os movimentos
                 }
                 

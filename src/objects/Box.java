@@ -31,7 +31,7 @@ public class Box extends GameObject {
     }
 
     // dizemos que a caixa passou a estar presa caso caia para o buraco
-    public void fallInHole(){
+    public void fallInHoleBox(){
         this.isStuck = true;
     }
     
