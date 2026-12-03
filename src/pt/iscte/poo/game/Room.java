@@ -43,28 +43,33 @@ public class Room {
     private String roomName;
     private Baba player;
     private Set<String> rules = new HashSet<>(); //adicionamos para as rules ativas. E um set para nao haver regras repetidas
-    private List<Hole> holes = new ArrayList<>();
+    private List<Hole> holes = new ArrayList<>(); //lista de todos os buracos do mapa
 
-    private boolean playerIsAlive = true;
-    private int x;
-    private int y;
+    private boolean playerIsAlive = true;  //guarda se o player esta vivo ou nao
+    private int x; // numero de colunas
+    private int y; // numero de linhas
 
+    //Construtor da room, cria a lista de objetos vazia
     public Room() {
         objects = new ArrayList<>();
     }
 
+    //Atribui um nome a sala passado como parametro
     private void setName(String name) {
         roomName = name;
     }
 
+    //Retorna o nome da sala 
     public String getName() {
         return roomName;
     }
 
+    //Adiciona um objeto a lista de objetos da sala 
     public void addObject(ImageTile obj) { 
         objects.add((GameObject)obj);
     }
 
+    //Retorna a lista de objetos
     public List<GameObject> getObjects() {
         return objects;
     }
