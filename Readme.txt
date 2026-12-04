@@ -27,8 +27,8 @@ O QUE FOI IMPLEMENTADO:
  
 DECISÕES TOMADAS:
  
-- A bomba acende sempre que o Baba a empurra, mesmo que não se consiga mexer, e explode 10 ticks (cerca de 5 s) depois;
-- O Baba passa por cima da bandeira em vez de a empurrar enquanto que os outros objetos podem empurrá-la;
+- A bomba acende sempre que a Baba a empurra, mesmo que não se consiga mexer, e explode 10 ticks (cerca de 5 s) depois;
+- A Baba passa por cima da bandeira em vez de a empurrar enquanto que os outros objetos podem empurrá-la;
 - O ácido derrete a pedra nos dois sentidos e não desaparece;
 - O tempo e os movimentos contam o jogo inteiro: não recomeçam com R nem ao passar de nível;
 - A explosão destrói tudo à volta exceto o chão (incluindo buracos, palavras e fantasmas);
@@ -45,8 +45,8 @@ EXTRAS:
  
 LIMITAÇÕES CONHECIDAS:
  
-- A morte do Baba só é detetada no tick seguinte;
-- Se o fantasma empurrar um objeto para a casa do Baba, ficam sobrepostos;
+- A morte da Baba só é detetada no tick seguinte;
+- Se o fantasma empurrar um objeto para a casa da Baba, ficam sobrepostos;
 - Sem regras ativas sobre a caixa, outros objetos podem ser empurrados para cima dela;
 - Dois objetos sobrepostos são empurrados um de cada vez, ficando um atrás do outro.
 
