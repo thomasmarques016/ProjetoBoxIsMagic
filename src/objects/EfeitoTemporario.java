@@ -7,8 +7,8 @@ public abstract class EfeitoTemporario extends GameObject implements Tickable  {
     private int ticksLeft;
 
     // construtor que inicializa a posicao do objeto "efeito" e o ticksLeft com a duracao que lhe e dado atraves dos parametros
-    public EfeitoTemporario(Point2D position, int duracao) { 
-        super(position);
+    public EfeitoTemporario(Point2D pos, int duracao) { 
+        super(pos);
         this.ticksLeft = duracao;
     }
 

@@ -33,12 +33,12 @@ public class Bomb extends GameObject implements Tickable{
     }
 
     //Retorna se a bomba esta ativa ou nao
-    public boolean isActive(){
+    private boolean isActive(){
         return this.isActive;
     }
 
     //Retorna quantos ticks restantes ate a bomba explodir
-    public int getTicksLeft(){
+    private int getTicksLeft(){
         return this.ticksLeft;
     }
 
