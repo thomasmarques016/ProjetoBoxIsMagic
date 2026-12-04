@@ -10,12 +10,17 @@ public class Key extends GameObject{
 
     @Override
     public String getName() {
-        return "key";
+        return "chave";
     }
 
     @Override
     public int getLayer() {
         return 3;
+    }
+
+    @Override
+    public boolean isPushable(){
+        return true;
     }
     
 }

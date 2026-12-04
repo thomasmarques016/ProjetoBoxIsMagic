@@ -46,6 +46,7 @@ public class Room {
     private Baba player;
     private Set<String> rules = new HashSet<>(); //adicionamos para as rules ativas. E um set para nao haver regras repetidas
     private List<Hole> holes = new ArrayList<>(); //lista de todos os buracos do mapa
+    private boolean babaHasKey = false;
 
     private boolean playerIsAlive = true;  //guarda se o player esta vivo ou nao
     private int x; // numero de colunas
@@ -309,6 +310,12 @@ public class Room {
 
             if(gameObject instanceof Trigger){ //ve se foi um trigger que empurrou o objeto
 
+                    if(o instanceof Key){
+                        objects.remove(o);
+                        this.babaHasKey=true;
+                        
+                    }
+
                     if(o instanceof Flag){ // se o objeto que vai ser empurrado for uma Flag, salta para o proximo objeto para o baba conseguir chegar ao Flag
                         continue;
                     }
@@ -369,6 +376,11 @@ public class Room {
         }
         // se nao retorna false
         return false;
+    }
+
+    // retorna se o Baba tem a chave ou nao
+    public boolean babaTemChave(){
+        return babaHasKey;
     }
 
     // retorna a lista de objetos empurraveis numa determinada posicao

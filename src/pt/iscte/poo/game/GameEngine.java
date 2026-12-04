@@ -8,7 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-import objects.Baba; 
+import objects.Baba;
+import objects.KeyIcon;
 import pt.iscte.poo.gui.ImageGUI;  //janela do jogo
 import pt.iscte.poo.observer.Observed; //observado(observavel)
 import pt.iscte.poo.observer.Observer; //observador
@@ -159,6 +160,10 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
         if (currentRoom != null) { //se o mapa nao for null
             ImageGUI.getInstance().clearImages(); //limpa todas as imagens do mapa
             ImageGUI.getInstance().addImages(currentRoom.getObjects()); //redesenha todas as imagens atualizadas
+
+            if(currentRoom.babaTemChave()){ // mostra o icone enquanto a Baba tiver a chave
+                ImageGUI.getInstance().addImage(new KeyIcon());
+}
         }
     }
 
