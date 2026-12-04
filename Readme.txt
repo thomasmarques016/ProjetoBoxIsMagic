@@ -32,13 +32,15 @@ DECISÕES TOMADAS:
 - O ácido derrete a pedra nos dois sentidos e não desaparece;
 - O tempo e os movimentos contam o jogo inteiro: não recomeçam com R nem ao passar de nível;
 - A explosão destrói tudo à volta exceto o chão (incluindo buracos, palavras e fantasmas);
-- Uma caixa que cai num buraco fica presa e passa a funcionar como chão.
+- Uma caixa que cai num buraco fica presa e passa a funcionar como chão;
+- Os métodos auxiliares que criámos são privados (encapsulamento), porém os métodos processTick(), updateGUI() e addObject() mantiveram-se públicos tal como vinham no código-base, apesar de só serem usados dentro da própria classe.
  
  
 EXTRAS:
  
 - Imagens novas para a bomba acesa, a bomba quase a explodir, a explosão, os destroços e a pedra a derreter;
 - Efeitos temporários (EfeitoTemporario, Destrocos, PedraADerreter) que desaparecem ao fim de 2 ticks.
+- Os níveis são lidos da pasta rooms, por isso podem ser acrescentados sem alterar o código.
  
  
 LIMITAÇÕES CONHECIDAS:
@@ -47,8 +49,7 @@ LIMITAÇÕES CONHECIDAS:
 - Se o fantasma empurrar um objeto para a casa da Baba, ficam sobrepostos;
 - Sem regras ativas sobre a caixa, outros objetos podem ser empurrados para cima dela;
 - Dois objetos sobrepostos são empurrados um de cada vez, ficando um atrás do outro.
- 
- 
+
 USO DE IA:
  
 Descrito no ficheiro UsoIA.

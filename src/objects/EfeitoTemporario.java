@@ -14,7 +14,7 @@ public abstract class EfeitoTemporario extends GameObject implements Tickable  {
 
 
     // numero de ticks que ainda faltam para o objeto "efeito" deixar de existir
-    public int getTicksLeft(){
+    private int getTicksLeft(){
         return this.ticksLeft;
     }
 
