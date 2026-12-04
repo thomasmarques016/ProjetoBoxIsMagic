@@ -142,7 +142,7 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
     Processa os ticks incrementando o ultimo tick processado e chamando a funcao tick da room, para processar objetos Tickable.
     Verifica se o jogo pode continuar, se nao reinicia
     */
-    private void processTick() {
+    public void processTick() {
         lastTickProcessed++; //incrementa o ultimo tick processado
         currentRoom.tick();
         //Se o baba morrer ou se existir algum conflito de regras
