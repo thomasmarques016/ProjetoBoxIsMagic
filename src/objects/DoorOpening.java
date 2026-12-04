@@ -2,7 +2,7 @@ package objects;
 
 import pt.iscte.poo.utils.Point2D;
 
-public class DoorOpening extends EfeitoTemporario {
+public class DoorOpening extends TemporaryEffect {
 
     // construtor do objeto efeito de porta a abrir durante dois segundos
     public DoorOpening(Point2D pos) {

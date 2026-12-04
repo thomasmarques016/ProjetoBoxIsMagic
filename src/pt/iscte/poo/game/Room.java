@@ -13,17 +13,17 @@ import objects.Baba;
 import objects.Bomb;
 import objects.Box;
 import objects.CrackedWall;
-import objects.Destrocos;
+import objects.Depris;
 import objects.Dirt;
 import objects.ClosedDoor;
-import objects.EfeitoTemporario;
+import objects.TemporaryEffect;
 import objects.Flag;
 import objects.GameObject;
 import objects.Ghost;
 import objects.Grass;
 import objects.Hole;
 import objects.Key;
-import objects.PedraADerreter;
+import objects.MeltingRock;
 import objects.DoorOpening;
 import objects.OpenedDoor;
 import objects.Rock;
@@ -359,14 +359,14 @@ public class Room {
             // se o objeto que empurra e Acid e o que vai ser empurrado for Rock
             if(gameObject instanceof Acid && o instanceof Rock){
                 objects.remove(o); // removemos o Rock
-                objects.add(new PedraADerreter(o.getPosition())); // adicionamos na lista de objetos um objeto do tipo efeito temporario na posicao onde estava a Rock
+                objects.add(new MeltingRock(o.getPosition())); // adicionamos na lista de objetos um objeto do tipo efeito temporario na posicao onde estava a Rock
                 continue; // e salta para o proximo objeto
             }
 
             // se o objeto que empurra e Rock e o que vai ser empurrado for Acid
             if(gameObject instanceof Rock && o instanceof Acid){
                 objects.remove(gameObject); // removemos o Rock
-                objects.add(new PedraADerreter(o.getPosition())); // adicionamos na lista de objetos um objeto do tipo efeito temporario na posicao onde esta o Acid
+                objects.add(new MeltingRock(o.getPosition())); // adicionamos na lista de objetos um objeto do tipo efeito temporario na posicao onde esta o Acid
                 return true; //a pedra derreteu a casa dela fica livre e quem a empurrava pode avancar
             }
            
@@ -500,7 +500,7 @@ public class Room {
         // faz tick nos objetos tickables
     public void tick(){
         List<Bomb> areGoingToExplode = new ArrayList<>(); // lista de bombas prontas para explodir
-        List<EfeitoTemporario> efeitosAcabados = new ArrayList<>();  // lista de efeitos acabados
+        List<TemporaryEffect> efeitosAcabados = new ArrayList<>();  // lista de efeitos acabados
 
         //percorremos a lista de objetos do mapa 
         for(GameObject o : objects){ 
@@ -510,8 +510,8 @@ public class Room {
                 ((Tickable)o).tickTickable();
             }
             // se o objeto for um efeito temporario e se acabou, adicionamos a lista de efeitos acabados
-            if(o instanceof EfeitoTemporario && ((EfeitoTemporario)o).acabou()){ 
-                efeitosAcabados.add((EfeitoTemporario)o);
+            if(o instanceof TemporaryEffect && ((TemporaryEffect)o).acabou()){ 
+                efeitosAcabados.add((TemporaryEffect)o);
             }
             // se o objeto for uma bomba e esta pronta para explodir, adicionamos a lista areGoingToExplode
             if(o instanceof Bomb && ((Bomb)o).isGoingToExplode()){
@@ -555,7 +555,7 @@ public class Room {
 
         // para todas as posicoes a explodir que estejam dentro do mapa, adicionamos um novo objeto do tipo efeito temporario (destrocos) na lista de objetos a substituir
         for(Point2D p: posAExplodir){
-            if(!isOutOfBounds(p)) objASubstituir.add(new Destrocos(p));
+            if(!isOutOfBounds(p)) objASubstituir.add(new Depris(p));
         }
         //removemos todos os objetos que estao na lista de objetos a remover da lista de objetos do mapa
         this.objects.removeAll(objARemover);

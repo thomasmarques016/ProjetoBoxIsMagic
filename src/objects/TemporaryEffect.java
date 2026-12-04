@@ -3,11 +3,11 @@ package objects;
 import pt.iscte.poo.utils.Point2D;
 
 // criamos uma classe para mostrar as transicoes dos objetos
-public abstract class EfeitoTemporario extends GameObject implements Tickable  { 
+public abstract class TemporaryEffect extends GameObject implements Tickable  { 
     private int ticksLeft;
 
     // construtor que inicializa a posicao do objeto "efeito" e o ticksLeft com a duracao que lhe e dado atraves dos parametros
-    public EfeitoTemporario(Point2D pos, int duracao) { 
+    public TemporaryEffect(Point2D pos, int duracao) { 
         super(pos);
         this.ticksLeft = duracao;
     }
