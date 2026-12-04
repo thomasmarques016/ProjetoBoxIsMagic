@@ -5,8 +5,8 @@ import pt.iscte.poo.utils.Point2D;
 public class Acid extends GameObject{
 
     //Construtor do acid, usa o construtor da classe mae(GameObject) atraves do super
-    public Acid(Point2D position) {
-        super(position);
+    public Acid(Point2D pos) {
+        super(pos);
     }
 
     //Retorna o nome da imagem do acid
