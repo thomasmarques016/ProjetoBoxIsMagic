@@ -9,8 +9,8 @@ public abstract class Word extends GameObject{
 
     //inicializamos a palavra na posicao indicada
     //definimos a "word" do objeto Word com a string dada pelo parametro word, como tambem o tipo da Word
-    public Word(Point2D position, String word, WordType tipo) {
-        super(position); 
+    public Word(Point2D pos, String word, WordType tipo) {
+        super(pos); 
         this.word = word;
         this.tipo = tipo;
     }
