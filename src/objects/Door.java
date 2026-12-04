@@ -8,7 +8,7 @@ public class Door extends GameObject{
     }
     @Override
     public String getName() {
-        return "door";
+        return "porta-fechada";
     }
 
     @Override
