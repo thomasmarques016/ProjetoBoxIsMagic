@@ -185,16 +185,6 @@ public class Room {
         }
     }
 
-    // retorna o numero de colunas da sala
-    public int getX(){ 
-        return this.x;
-    }
-
-   // retorna o numero de linhas da sala
-    public int getY(){ 
-         return this.y;
-    }
-    
     // retorna o player da sala do tipo Baba
     public Baba getPlayer() {
         return player;
@@ -303,7 +293,7 @@ public class Room {
         - Se o movimento for possivel, muda a posicao do objeto e verifica se caiu num buraco.
     Devolve true se o objeto se moveu e false se nao se moveu.
 */
-    public boolean moveObject(GameObject gameObject, Direction d){ //funcao recursiva
+    private boolean moveObject(GameObject gameObject, Direction d){ //funcao recursiva
 
         Point2D newPosition = gameObject.getPosition().plus(d.asVector()); //calcula a nova posicao
 
@@ -363,7 +353,7 @@ public class Room {
     }
 
     // retorna se a posicao esta bloqueada ou nao
-    public boolean isBlocked(Point2D pos){
+    private boolean isBlocked(Point2D pos){
         if(isOutOfBounds(pos)) return true; //se sair do mapa e uma posicao bloqueada
         for(GameObject o : objects){ // percorremos a lista de objects
             /* se a posicao for igual ao pos e:
@@ -393,7 +383,7 @@ public class Room {
     }
 
     // retorna se uma posicao esta dentro dos limites do mapa ou nao
-    public boolean isOutOfBounds(Point2D newPosition){ 
+    private boolean isOutOfBounds(Point2D newPosition){ 
         int xPos = newPosition.getX(); // posicao x
         int yPos = newPosition.getY(); // posicao y
         if(xPos < 0 || xPos >= this.x || yPos < 0 || yPos >= this.y){
@@ -403,7 +393,7 @@ public class Room {
     }
 
     //vai ver se o mapa existe a regra se sim adiciona-a a lista de regras
-    public void checkRule(Point2D pos, Direction d){ 
+    private void checkRule(Point2D pos, Direction d){ 
 
         Word verb = getObjWord(pos); //vai buscar a palavra do meio
         Word before = getObjWord(pos.plus(d.asVector())); //vai buscar a palavra no bloco antes
@@ -415,7 +405,7 @@ public class Room {
     }
 
     //chama o checkRule para ver se existe alguma regra a adicionar
-    public void updateRules(){ 
+    private void updateRules(){ 
 
         rules.clear();   // apaga as regras antigas antes de voltar a ler
 
@@ -436,12 +426,12 @@ public class Room {
     }
 
     // retorna se o objeto for uma Word
-    public boolean isWord(GameObject obj){
+    private boolean isWord(GameObject obj){
         return obj instanceof Word;
     } 
 
     // retorna caso exista um objeto word na posicao passada no parametro
-    public Word getObjWord(Point2D pos){
+    private Word getObjWord(Point2D pos){
         for(GameObject o : objects){
             if (o.getPosition().equals(pos) && isWord(o)) {
                return (Word) o; 
@@ -451,7 +441,7 @@ public class Room {
     }
 
     //verifica se existe a regra na lista
-    public boolean hasRule(String name, String connecter, String rule){ 
+    private boolean hasRule(String name, String connecter, String rule){ 
         return rules.contains(name + connecter + rule);
     }
 
@@ -497,7 +487,7 @@ public class Room {
 
 
     // explode a bomba que esta numa determinada posicao
-    public void explodeBomb(Point2D pos){
+    private void explodeBomb(Point2D pos){
         List<Point2D> posAExplodir = pos.getWideNeighbourhoodPoints(); //lista de posicoes que vao explodir, getWideNeighbourhoodPoints() da as posicoes adjacentes
         List<GameObject> objARemover = new ArrayList<>(); // lista para guardar os objetos a remover
         List<GameObject> objASubstituir = new ArrayList<>(); // lista para guardar os objetos a substituir
@@ -551,7 +541,7 @@ public class Room {
     } 
 
     //retorna se existe um Hole numa determinada posicao 
-    public boolean hasHole(Point2D pos){
+    private boolean hasHole(Point2D pos){
         for(Hole h: holes){
             if(h.getPosition().equals(pos)) return true;
         }
@@ -559,13 +549,13 @@ public class Room {
     }
 
     // cria a lista de Holes
-    public void createHoles(){
+    private void createHoles(){
         for( GameObject o : objects)
             if(o instanceof Hole) holes.add((Hole) o);
     }
 
     // trata o objeto que caiu no Hole
-    public void fallInHole(GameObject obj){
+    private void fallInHole(GameObject obj){
         // se o objeto for uma box chamamos fallInHoleBox()
         if(obj instanceof Box){
             ((Box) obj).fallInHoleBox();
@@ -582,7 +572,7 @@ public class Room {
     }
 
     // retorna caso exista um buraco numa determinada posicao
-    public Hole getHole( Point2D pos){
+    private Hole getHole( Point2D pos){
         for(Hole h: holes){
             if(h.getPosition().equals(pos)) {
                 return h;

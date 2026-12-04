@@ -41,7 +41,7 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
 
 
     // lista todos os ficheiros da diretoria que contem as salas, colocando-as na arrayList roomFiles, que vai ser utilizada para carregar os niveis por ordem
-    public void getAllRooms(File dir){
+    private void getAllRooms(File dir){
         File[] rooms = dir.listFiles(); // listamos os ficheiros da diretoria que recebemos como parametro num array de ficheiros chamado rooms
         if(rooms != null){ // se o array de rooms for diferente de null vamos percorre-lo
             for(int i = 0; i< rooms.length; i++){
@@ -169,7 +169,7 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
     }
 
     //Processa o nivel seguinte
-    public void levelUp(){
+    private void levelUp(){
         ImageGUI.getInstance().showMessage("Nivel concluido", "Passaste o nivel " + level + "!" + "\nmoves: " + moves + "\nTime: " + timeToString(getTotalSeconds())); //mostra uma mensagem ao user 
         level++; //incrementa o level
         startLevel(); //comeca o novo nivel
@@ -177,7 +177,7 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
 
 
     // comeca a sala no nivel atual
-    public void startLevel(){
+    private void startLevel(){
         try{ // fazemos um try-catch para ler o ficheiro do nivel em que estamos
             this.currentRoom = Room.readRoom(roomFiles.get(level)); // a sala atual vai ser o que for lido pelo readRoom quando lhe atribuimos como parametro o ficheiro da lista de salas no indice do nivel atual
         }
@@ -188,12 +188,12 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
     }
 
     // retorna o tempo total de jogo
-    public int getTotalSeconds() { 
+    private int getTotalSeconds() { 
     return (int) ((System.currentTimeMillis() - tempoInicial) / 1000);
     }
 
     // retorna o tempo no formato min:sec
-    public String timeToString(int totalSeconds) {
+    private String timeToString(int totalSeconds) {
     int min = totalSeconds / 60;
     int seg = totalSeconds % 60;
     if (seg < 10) {
@@ -206,7 +206,7 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
     Adiciona, por ordem(sendo o menor score primeiro), a linha do score, que pretendemos introduzir.
     Se a lista tiver mais do que 10 linhas guardadas vamos retirar a ultima 
      */
-    public void addmelhoresScores(String nome, int tempo, int moves){
+    private void addmelhoresScores(String nome, int tempo, int moves){
         boolean adicionou = false; //variavel para verificar se os dados do jogo foram registados
         int score = tempo * moves; //variavel que guarda o score
 
@@ -249,7 +249,7 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
     }
 
     // le o ficheiro definido em HIGHSCORES_FILE usando o scanner e carrega a lista melhoresScores 
-    public void readFileScores (){
+    private void readFileScores (){
         File file = new File(HIGHSCORES_FILE); // da um caminho para um ficheiro com o nome definido para o atributo HIGHSCORES_FILE
         String line = ""; // iniciamos a string como vazia
         try{ 
