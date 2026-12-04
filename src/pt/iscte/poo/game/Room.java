@@ -178,6 +178,8 @@ public class Room {
             case "wordMove": return new WordMove(pos);
             case "wordStop": return new WordStop(pos);
             case "acid" : return new Acid(pos);
+            case "door" : return new Door(pos);
+            case "key" : return new Key(pos);
         
             // lanca excecao se nao existir objeto com tal nome
             default:
