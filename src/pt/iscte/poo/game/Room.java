@@ -301,6 +301,10 @@ public class Room {
 
         Point2D newPosition = gameObject.getPosition().plus(d.asVector()); //calcula a nova posicao
 
+        if(gameObject instanceof Key){
+            
+        }
+
         if(isBlocked(newPosition)){ //verifica se a nova posicao esta fora dos limites do mapa e se na nova posicao existe algum objeto solido ou com a regra isStop ativa
             return false; //nao faz o movimento
         }
