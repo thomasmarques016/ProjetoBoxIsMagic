@@ -9,10 +9,10 @@ COMO JOGAR:
  
 Executar a classe pt.iscte.poo.game.Main a partir da raiz do projeto (o jogo lê as pastas rooms e images e o ficheiro highscores.txt).
  
-  Setas : mover a Baba
+  Setas : mover o Baba
   R     : recomeçar o nível
  
-O objetivo é levar a Baba até à bandeira, ou até um objeto com a regra WIN.
+O objetivo é levar o Baba até à bandeira, ou até um objeto com a regra WIN.
 
 
  
@@ -27,7 +27,7 @@ O QUE FOI IMPLEMENTADO:
  
 DECISÕES TOMADAS:
  
-- A bomba acende sempre que a Baba a empurra, mesmo que não se consiga mexer, e explode 10 ticks (cerca de 5 s) depois;
+- A bomba acende sempre que o Baba a empurra, mesmo que não se consiga mexer, e explode 10 ticks (cerca de 5 s) depois;
 - O Baba passa por cima da bandeira em vez de a empurrar enquanto que os outros objetos podem empurrá-la;
 - O ácido derrete a pedra nos dois sentidos e não desaparece;
 - O tempo e os movimentos contam o jogo inteiro: não recomeçam com R nem ao passar de nível;
@@ -39,14 +39,14 @@ DECISÕES TOMADAS:
 EXTRAS:
  
 - Imagens novas para a bomba acesa, a bomba quase a explodir, a explosão, os destroços e a pedra a derreter;
-- Efeitos temporários (EfeitoTemporario, Destrocos, PedraADerreter) que desaparecem ao fim de 2 ticks.
+- Efeitos temporários (destroços da explosão e pedra a derreter no ácido) que desaparecem ao fim de 2 ticks, com uma classe abstrata EfeitoTemporario como superclasse comum;
 - Os níveis são lidos da pasta rooms, por isso podem ser acrescentados sem alterar o código.
  
  
 LIMITAÇÕES CONHECIDAS:
  
 - A morte do Baba só é detetada no tick seguinte;
-- Se o fantasma empurrar um objeto para a casa da Baba, ficam sobrepostos;
+- Se o fantasma empurrar um objeto para a casa do Baba, ficam sobrepostos;
 - Sem regras ativas sobre a caixa, outros objetos podem ser empurrados para cima dela;
 - Dois objetos sobrepostos são empurrados um de cada vez, ficando um atrás do outro.
 

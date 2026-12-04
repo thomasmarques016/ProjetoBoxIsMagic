@@ -1,0 +1,38 @@
+USO DE INTELIGÊNCIA ARTIFICIAL
+=============================
+ 
+POO, ISCTE-IUL, 2026/2027
+Inês Xu (139654) e Thomas Marques (138800)
+ 
+ 
+FERRAMENTAS UTILIZADAS (E VERSÃO):
+ 
+- Claude (Anthropic), modelo Claude Opus 5.5, através de claude.ai;
+- GitHub Copilot, versão [preencher], no editor.
+ 
+ 
+FINALIDADE DO USO:
+ 
+- Explicação de conceitos: padrão Observer, Singleton, ticks e threads do ImageGUI, classes abstratas, interfaces, polimorfismo e encapsulamento;
+- Revisão do código e sugestões de melhoria;
+- Ajuda a encontrar e perceber erros de lógica;
+- Criação de imagens novas para o jogo;
+- Rascunho e revisão do Readme e revisão do diagrama UML;
+- Esquema de estudo para preparar a discussão.
+ 
+ 
+SECÇÕES E ELEMENTOS DO CÓDIGO ONDE FOI UTILIZADA:
+ 
+- Room.moveObject: comentário de resumo do método e ajuda a corrigir a interação do ácido com a pedra (uso de continue e return true);
+- Room.moveGhost, Room.getGhosts e Room.hasBoxAt: ajuda a corrigir o movimento do fantasma (cópia da lista de fantasmas e bloqueio pela caixa com BOX IS STOP);
+- Bomb.getName: ajuda a encontrar um erro no nome de uma imagem;
+- GameEngine e Room: sugestão de tornar privados os métodos auxiliares e revisão dos comentários dos métodos;
+- Pasta images: bomb-acesa.gif, bomb-quase.gif, explosao.gif, destrocos.gif e pedra-derreter.gif foram geradas com IA;
+- Readme.txt e diagrama UML: rascunho e revisão.
+ 
+ 
+COMO FOI USADA:
+ 
+- O código do jogo foi escrito por nós; as sugestões da IA foram analisadas, adaptadas e testadas antes de serem usadas;
+- As decisões sobre o funcionamento do jogo foram tomadas por nós;
+- Usámos a IA sobretudo para perceber os conceitos e os erros, de forma a conseguirmos explicar todo o código.
