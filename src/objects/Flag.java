@@ -28,4 +28,8 @@ public class Flag extends GameObject {
         return true;
     }
 
+    public void pushedByTrigger(){
+
+    }
+
 }
