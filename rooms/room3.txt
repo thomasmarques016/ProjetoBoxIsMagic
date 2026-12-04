@@ -1,0 +1,16 @@
+15,9
+XXXXXXXXXXXXXXX
+X     X       X
+X  g  X   g   X
+X     X       X
+X             X
+X     X       X
+X g   X    g  X
+X     X       X
+XXXXXXXXXXXXXXX
+ 
+baba,2,4,r
+door,6,4
+key,3,2
+rock,3,6
+flag,12,4

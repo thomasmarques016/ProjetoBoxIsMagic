@@ -15,7 +15,7 @@ import objects.Box;
 import objects.CrackedWall;
 import objects.Destrocos;
 import objects.Dirt;
-import objects.Door;
+import objects.ClosedDoor;
 import objects.EfeitoTemporario;
 import objects.Flag;
 import objects.GameObject;
@@ -24,6 +24,8 @@ import objects.Grass;
 import objects.Hole;
 import objects.Key;
 import objects.PedraADerreter;
+import objects.DoorOpening;
+import objects.OpenedDoor;
 import objects.Rock;
 import objects.Tickable;
 import objects.Trigger;
@@ -46,7 +48,7 @@ public class Room {
     private Baba player;
     private Set<String> rules = new HashSet<>(); //adicionamos para as rules ativas. E um set para nao haver regras repetidas
     private List<Hole> holes = new ArrayList<>(); //lista de todos os buracos do mapa
-    private boolean babaHasKey = false;
+    private boolean babaHasKey = false; // variavel que diz se baba tem a chave ou nao
 
     private boolean playerIsAlive = true;  //guarda se o player esta vivo ou nao
     private int x; // numero de colunas
@@ -181,7 +183,7 @@ public class Room {
             case "wordMove": return new WordMove(pos);
             case "wordStop": return new WordStop(pos);
             case "acid" : return new Acid(pos);
-            case "door" : return new Door(pos);
+            case "door" : return new ClosedDoor(pos);
             case "key" : return new Key(pos);
         
             // lanca excecao se nao existir objeto com tal nome
@@ -285,6 +287,14 @@ public class Room {
         }
     }
 
+    // retorna caso exista alguma porta numa determinada posicao
+    private ClosedDoor getDoor(Point2D pos){
+        for(GameObject g: objects){
+            if(g.getPosition().equals(pos) && g instanceof ClosedDoor) return ((ClosedDoor) g);
+        }
+        return null;
+    }
+
     
     /*
     Funcao recursiva que tenta mover um objeto uma casa na direcao d.
@@ -302,8 +312,18 @@ public class Room {
 
         Point2D newPosition = gameObject.getPosition().plus(d.asVector()); //calcula a nova posicao
 
-        if(gameObject instanceof Key){
-            
+        // vamos verificar antes do isBlocked porque a Door e solida por isso se metessemos depois nunca iria chegar ate la
+        if(gameObject instanceof Trigger){ // se for a Baba a mexer-se
+            ClosedDoor porta = getDoor(newPosition); // obtemos a porta na posicao nova
+            if(porta != null){ // se na posicao nova houver uma casa
+                if(babaHasKey){ // se o baba tiver a chave
+                    objects.remove(porta); // removemos a porta
+                    objects.add(new OpenedDoor(newPosition));  // vamos adicionar uma porta aberta
+                    objects.add(new DoorOpening(newPosition));  // vamos adicionamos por cima um objeto do tipo efeito temporario (porta a abrir)
+                    babaHasKey = false; // a chave foi usada, o icone desaparece
+                }
+                return false; // se o baba nao tiver chave ou se a porta ainda estiver a abrir nao avanca
+            }
         }
 
         if(isBlocked(newPosition)){ //verifica se a nova posicao esta fora dos limites do mapa e se na nova posicao existe algum objeto solido ou com a regra isStop ativa
@@ -314,12 +334,13 @@ public class Room {
 
             if(gameObject instanceof Trigger){ //ve se foi um trigger que empurrou o objeto
 
-                    if(o instanceof Key){
-                        objects.remove(o);
-                        this.babaHasKey=true;
+                    if(o instanceof Key){ // se o objeto a ser empurrado for uma chave
+                        objects.remove(o); // removemos a chave 
+                        this.babaHasKey=true; // dizemos a room que o baba tem a chave
+                        continue; // cotinua pois temos de fazer setPosition do baba
                         
                     }
-
+                    
                     if(o instanceof Flag){ // se o objeto que vai ser empurrado for uma Flag, salta para o proximo objeto para o baba conseguir chegar ao Flag
                         continue;
                     }

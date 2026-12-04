@@ -32,7 +32,7 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
 
     // Cria o motor do jogo
     private GameEngine() {
-        this.level = 0; // define o primeiro nivel
+        this.level = 3; // define o primeiro nivel
         getAllRooms(new File(ROOMS_DIRECTORY)); // carrega a lista de rooms
         tempoInicial = System.currentTimeMillis(); // inicializa o temporizador
         startLevel(); // inicializa a sala com o nivel 0
@@ -161,7 +161,7 @@ public class GameEngine implements Observer { //motor do jogo, e observador da j
             ImageGUI.getInstance().clearImages(); //limpa todas as imagens do mapa
             ImageGUI.getInstance().addImages(currentRoom.getObjects()); //redesenha todas as imagens atualizadas
 
-            if(currentRoom.babaTemChave()){ // mostra o icone enquanto a Baba tiver a chave
+            if(currentRoom.babaTemChave()){ // mostra o icone na posicao (0,0) enquanto a Baba tiver a chave
                 ImageGUI.getInstance().addImage(new KeyIcon());
 }
         }
