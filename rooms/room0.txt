@@ -26,5 +26,5 @@ acid,3,4
 box,2,4
 rock,4,4
 bomb,4,3
-
+rock,2,4
 
