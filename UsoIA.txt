@@ -7,7 +7,7 @@ Inês Xu (139654) e Thomas Marques (138800)
  
 FERRAMENTAS UTILIZADAS (E VERSÃO):
  
-- Claude (Anthropic), modelo Claude Opus 5.5;
+- Claude (Anthropic), modelo Claude Opus 5.5.
  
  
 FINALIDADE DO USO:
