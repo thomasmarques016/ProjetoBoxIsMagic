@@ -13,7 +13,7 @@ import objects.Baba;
 import objects.Bomb;
 import objects.Box;
 import objects.CrackedWall;
-import objects.Depris;
+import objects.Debris;
 import objects.Dirt;
 import objects.ClosedDoor;
 import objects.TemporaryEffect;
@@ -557,7 +557,7 @@ public class Room {
 
         // para todas as posicoes a explodir que estejam dentro do mapa, adicionamos um novo objeto do tipo efeito temporario (destrocos) na lista de objetos a substituir
         for(Point2D p: posAExplodir){
-            if(!isOutOfBounds(p)) objASubstituir.add(new Depris(p));
+            if(!isOutOfBounds(p)) objASubstituir.add(new Debris(p));
         }
         //removemos todos os objetos que estao na lista de objetos a remover da lista de objetos do mapa
         this.objects.removeAll(objARemover);
