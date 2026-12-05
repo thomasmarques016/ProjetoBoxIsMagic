@@ -1,0 +1,18 @@
+17,9
+XXXXXXXXXXXXXXXXX
+X    X     X    X
+X    X     X    X
+X    X  g  X    X
+X               X
+X    X     X    X
+X g  X     X  g X
+X    X     X    X
+XXXXXXXXXXXXXXXXX
+ 
+baba,2,4,r
+bomb,3,2
+acid,5,4
+key,8,6
+door,11,4
+ghost,8,2,d
+flag,15,4

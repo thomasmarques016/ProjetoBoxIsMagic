@@ -79,6 +79,7 @@ public class Room {
         return objects;
     }
 
+    //metodo que le um ficheiro para depois criar a sala
     public static Room readRoom(File f) {
         Room r = new Room(); // cria uma sala vazia
         r.setName(f.getName()); // definimos o nome da sala igual ao nome do ficheiro que recebemos
@@ -154,6 +155,7 @@ public class Room {
     }
 
 
+    // metodo que cria o objeto
     private static GameObject createObject(String name, Point2D pos, String[] comp){
         switch (name) { //usamos um switch para alternar a criacao de um objeto consoante o seu nome
 

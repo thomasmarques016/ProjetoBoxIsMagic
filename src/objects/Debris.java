@@ -2,10 +2,10 @@ package objects;
 
 import pt.iscte.poo.utils.Point2D;
 
-public class Depris extends TemporaryEffect{
+public class Debris extends TemporaryEffect{
 
     //construtor que inicializa o objeto na posicao indicada e sempre com o parametro duracao da classe mae a 2, pois so queremos que apareca dois ticks 
-    public Depris(Point2D position) {
+    public Debris(Point2D position) {
         super(position, 2);
     }
 

@@ -27,9 +27,4 @@ public class Flag extends GameObject {
     public boolean isPushable(){ //pushable se for empurrada indiretamente(nao pelo baba)
         return true;
     }
-
-    public void pushedByTrigger(){
-
-    }
-
 }

@@ -21,7 +21,8 @@ SECÇÕES E ELEMENTOS DO CÓDIGO ONDE FOI UTILIZADA:
  
 - Room.moveObject: ajuda a corrigir a interação do ácido com a pedra (uso de continue e return true);
 - GameEngine e Room: sugestão de tornar privados os métodos auxiliares e revisão dos comentários dos métodos;
-- Pasta images: bomb-acesa.gif, bomb-quase.gif, explosao.gif, destrocos.gif e pedra-derreter.gif foram geradas com IA;
+- Pasta images: bomb-acesa.gif, bomb-quase.gif, explosao.gif, destrocos.gif, pedra-derreter.gif, chave, chave-icone, porta-fechada, porta-a-abrir, porta-aberta foram geradas com IA;
+- Os níveis room3 a room6
 - Readme.txt e diagrama UML: revisão.
  
  

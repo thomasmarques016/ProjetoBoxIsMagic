@@ -39,8 +39,9 @@ DECISÕES TOMADAS:
 EXTRAS:
  
 - Imagens novas para a bomba acesa, a bomba quase a explodir, a explosão, os destroços e a pedra a derreter;
-- Efeitos temporários (destroços da explosão e pedra a derreter no ácido) que desaparecem ao fim de 2 ticks, com uma classe abstrata EfeitoTemporario como superclasse comum;
+- Efeitos temporários (destroços da explosão e pedra a derreter no ácido) que desaparecem ao fim de 2 ticks, com uma classe abstrata TemporaryEffect como superclasse comum;
 - Os níveis são lidos da pasta rooms, por isso podem ser acrescentados sem alterar o código.
+- Chave e porta: o Baba apanha a chave (aparece um ícone no canto) e com ela abre a porta, com animação;
  
  
 LIMITAÇÕES CONHECIDAS:

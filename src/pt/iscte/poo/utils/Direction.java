@@ -65,6 +65,7 @@ public enum Direction implements Serializable {
 		throw new IllegalArgumentException();	
 	}
 
+	//retorna a letra da direcao
 	public String getLetter(){
 		switch (this) {
 			case UP: return "u";

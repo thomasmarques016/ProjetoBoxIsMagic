@@ -1,0 +1,18 @@
+15,9
+XXXXXXXXXXXXXXX
+X     XXXXXXXXX
+X     XXXXXXXXX
+X g   XXXXXXXXX
+X     XXXXXXXXX
+X     XXXXXXXXX
+X        H  g X
+XXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXX
+ 
+baba,2,4,r
+wordBox,2,2
+wordIs,3,2
+wordMove,4,3
+box,6,6
+acid,7,6
+flag,12,6
