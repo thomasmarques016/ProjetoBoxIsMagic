@@ -26,6 +26,7 @@ import objects.Key;
 import objects.MeltingRock;
 import objects.DoorOpening;
 import objects.OpenedDoor;
+import objects.Portal;
 import objects.Rock;
 import objects.Tickable;
 import objects.Trigger;
@@ -53,6 +54,7 @@ public class Room {
     private boolean playerIsAlive = true;  //guarda se o player esta vivo ou nao
     private int x; // numero de colunas
     private int y; // numero de linhas
+    List<Portal> portais = new ArrayList<>();
 
     //Construtor da room, cria a lista de objetos vazia
     public Room() {
@@ -150,6 +152,7 @@ public class Room {
             throw new IllegalArgumentException("Nao foi possivel iniciar o jogo, ja que nao existe nenhum player");
         }
         r.createHoles(); // cria a lista com os buracos existentes no mapa
+        r.getPortais();
         r.updateRules(); // carrega as regras, podem ja estar regras formadas sem nenhum movimento
         return r; // retorna a sala
     }
@@ -187,6 +190,7 @@ public class Room {
             case "acid" : return new Acid(pos);
             case "door" : return new ClosedDoor(pos);
             case "key" : return new Key(pos);
+            case "portal" : return new Portal(pos);
         
             // lanca excecao se nao existir objeto com tal nome
             default:
@@ -387,6 +391,13 @@ public class Room {
     }
         gameObject.setPosition(newPosition); // como o objeto pode mover, atualiza a posicao do objeto
         if(hasHole(newPosition)) fallInHole(gameObject); // se houver um buraco na nova posicao chamamos fallInHole(): a caixa tapa-o, a Baba morre, os outros desaparecem
+        Portal portal = getPortal(newPosition);
+
+        if(portal != null && portais.size() > 1){
+            double random = (Math.random() * 100) / portais.size();
+            Portal novo = portais.get(1);
+            player.setPosition(novo.getPosition());
+        }
         return true; //confirma que o objeto se moveu
     }
 
@@ -623,4 +634,21 @@ public class Room {
         }
         return null;
     }
+
+    private void getPortais(){
+        for(GameObject o : objects){
+            if(o instanceof Portal){
+               portais.add((Portal) o);
+            }
+        }
+    }
+
+   private Portal getPortal(Point2D pos){
+        for(GameObject o : objects){
+            if(o instanceof Portal){
+            return (Portal) o;
+            }
+        }
+        return null;
+   }
 }
